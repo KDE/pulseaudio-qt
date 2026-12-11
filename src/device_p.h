@@ -102,11 +102,15 @@ public:
         }
 
         // Remove ports that are not in the updated port list
-        for (Port *port : std::as_const(m_ports)) {
+        QList<Port *> toDiscard;
+        for (auto port : std::as_const(m_ports)) {
             if (!newPorts.contains(port->name())) {
-                m_ports.removeOne(port);
-                delete port;
+                toDiscard << port;
             }
+        }
+        for (auto port : std::as_const(toDiscard)) {
+            m_ports.removeOne(port);
+            delete port;
         }
 
         // Set active port
