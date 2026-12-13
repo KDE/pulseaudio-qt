@@ -33,7 +33,7 @@ option(BUILD_QCH "Build API documentation in QCH format (for e.g. Qt Assistant, 
 add_feature_info(QCH ${BUILD_QCH} "API documentation in QCH format (for e.g. Qt Assistant, Qt Creator & KDevelop)")
 
 ecm_setup_version(PROJECT VARIABLE_PREFIX PULSEAUDIOQT
-                        VERSION_HEADER "${CMAKE_CURRENT_BINARY_DIR}/pulseaudioqt_version.h"
+                        VERSION_HEADER "${CMAKE_BINARY_DIR}/src/pulseaudioqt_version.h"
                         PACKAGE_VERSION_FILE "${CMAKE_CURRENT_BINARY_DIR}/KF6PulseAudioQtConfigVersion.cmake"
                         SOVERSION 5)
 
@@ -97,8 +97,8 @@ endif()
 install(EXPORT PulseAudioQtTargets DESTINATION "${CMAKECONFIG_INSTALL_DIR}" FILE KF6PulseAudioQtTargets.cmake NAMESPACE KF6:: )
 
 install(FILES
-        ${CMAKE_CURRENT_BINARY_DIR}/pulseaudioqt_version.h
-        DESTINATION ${KDE_INSTALL_INCLUDEDIR_KF} COMPONENT Devel )
+        ${CMAKE_BINARY_DIR}/src/pulseaudioqt_version.h
+        DESTINATION ${KDE_INSTALL_INCLUDEDIR_KF}/PulseAudioQt COMPONENT Devel )
 
 feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)
 

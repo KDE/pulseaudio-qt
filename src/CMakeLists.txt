@@ -53,14 +53,14 @@ target_link_libraries(KF6PulseAudioQt
         PkgConfig::LIBPULSE_MAINLOOP
 )
 
-target_include_directories(KF6PulseAudioQt INTERFACE "$<INSTALL_INTERFACE:${KDE_INSTALL_INCLUDEDIR_KF}/KF6PulseAudioQt>" )
+target_include_directories(KF6PulseAudioQt INTERFACE "$<INSTALL_INTERFACE:${KDE_INSTALL_INCLUDEDIR_KF}/PulseAudioQt>" )
 
 set_target_properties(KF6PulseAudioQt PROPERTIES VERSION ${PULSEAUDIOQT_VERSION}
                                                    SOVERSION ${PULSEAUDIOQT_SOVERSION}
                                                    EXPORT_NAME PulseAudioQt
 )
 
-ecm_generate_headers(PulseAudioQt_HEADERS
+ecm_generate_headers(PulseAudioQt_CamelCase_HEADERS
     HEADER_NAMES
         Card
         CardPort
@@ -81,11 +81,13 @@ ecm_generate_headers(PulseAudioQt_HEADERS
         Stream
         StreamRestore
         VolumeObject
+    PREFIX PulseAudioQt
     REQUIRED_HEADERS PulseAudioQt_HEADERS
 )
 ecm_generate_export_header(KF6PulseAudioQt
     BASE_NAME PulseAudioQt
     GROUP_BASE_NAME KF
+    USE_VERSION_HEADER
     VERSION ${PROJECT_VERSION}
 )
 
@@ -98,7 +100,12 @@ install(TARGETS KF6PulseAudioQt EXPORT PulseAudioQtTargets ${KDE_INSTALL_TARGETS
 install(FILES
     ${PulseAudioQt_HEADERS}
     ${CMAKE_CURRENT_BINARY_DIR}/pulseaudioqt_export.h
-    DESTINATION ${KDE_INSTALL_INCLUDEDIR_KF}/KF6PulseAudioQt/PulseAudioQt COMPONENT Devel
+    DESTINATION ${KDE_INSTALL_INCLUDEDIR_KF}/PulseAudioQt/pulseaudioqt COMPONENT Devel
+)
+
+install(FILES
+    ${PulseAudioQt_CamelCase_HEADERS}
+    DESTINATION ${KDE_INSTALL_INCLUDEDIR_KF}/PulseAudioQt/PulseAudioQt COMPONENT Devel
 )
 
 if(BUILD_QCH)
