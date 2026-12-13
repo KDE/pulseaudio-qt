@@ -23,6 +23,7 @@ include(ECMQtDeclareLoggingCategory)
 include(ECMAddQch)
 include(KDEClangFormat)
 include(ECMGeneratePkgConfigFile)
+include(ECMInstalledLibraryCheck)
 
 include(KDEInstallDirs)
 include(KDECompilerSettings NO_POLICY_SCOPE)
