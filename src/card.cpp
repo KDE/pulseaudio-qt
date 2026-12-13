@@ -13,6 +13,8 @@
 #include "port_p.h"
 #include "profile_p.h"
 
+#include <utility>
+
 namespace PulseAudioQt
 {
 Card::Card(QObject *parent)
@@ -64,14 +66,16 @@ void CardPrivate::update(const pa_card_info *info)
         profile->d->setInfo(*it);
     }
 
-    QMutableListIterator<Profile *> it(m_profiles);
-    while (it.hasNext()) {
-        Profile *profile = it.next();
-
+    QList<Profile *> profilesToDiscard;
+    for (auto profile : std::as_const(m_profiles)) {
         if (!newProfiles.contains(profile->name())) {
-            it.remove();
-            delete profile;
+            profilesToDiscard << profile;
         }
+    }
+
+    for (auto profile : std::as_const(profilesToDiscard)) {
+        m_profiles.removeOne(profile);
+        delete profile;
     }
 
     // Make sure it's -1 in the unlikely event that we don't have an active profile
