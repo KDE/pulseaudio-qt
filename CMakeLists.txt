@@ -73,6 +73,8 @@ if (IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/po")
     ecm_install_po_files_as_qm(po)
 endif()
 
+add_compile_definitions(QT_ENABLE_STRICT_MODE_UP_TO=0x060C00) # 6.12
+
 add_subdirectory(src)
 
 if (BUILD_TESTING)
